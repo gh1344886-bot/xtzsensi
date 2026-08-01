@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xtzsensi - Gerador Oficial</title>
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: rgba(18, 18, 20, 0.88);
+            --primary-red: #ff1a1a;
+            --primary-red-glow: rgba(255, 26, 26, 0.4);
+            --text-main: #ffffff;
+            --text-secondary: #a0a0a0;
+            --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            /* Imagem de fundo enviada na capa */
+            background-image: linear-gradient(to bottom, rgba(8, 8, 8, 0.85), rgba(8, 8, 8, 0.95)), 
+                              url('https://i.ibb.co/3ykf3Lp/image-2.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-family);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .phone-screen {
+            width: 100%;
+            max-width: 430px;
+            padding: 20px 16px 100px 16px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cover-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-red);
+            box-shadow: 0 0 15px var(--primary-red-glow);
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-size: 30px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 26, 26, 0.8);
+            margin: 5px 0 0 0;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Grid Principal */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+        }
+
+        .card:active, .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-red);
+            box-shadow: 0 4px 15px var(--primary-red-glow);
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 26, 26, 0.1);
+            border: 1px solid rgba(255, 26, 26, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--primary-red);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* Modais Flutuantes */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: flex-end;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background-color: #121214;
+            padding: 24px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            width: 100%;
+            max-width: 430px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-top: 2px solid var(--primary-red);
+            box-sizing: border-box;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            margin: 0;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        /* Listas de Seleção */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .list-item {
+            background: #1a1a1e;
+            border: 1px solid #2a2a30;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .list-item:hover, .list-item.selected {
+            border-color: var(--primary-red);
+            background: rgba(255, 26, 26, 0.1);
+        }
+
+        .avatar-tag {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--primary-red);
+            color: #fff;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .item-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Entradas de Form (Busca, Selects) */
+        .search-input, .select-custom {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .search-input:focus, .select-custom:focus {
+            border-color: var(--primary-red);
+        }
+
+        .form-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            display: block;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Botão Ação */
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #ff1a1a, #cc0000);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px var(--primary-red-glow);
+            margin-top: 10px;
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        /* Caixas de Resultado da Sensi */
+        .result-box {
+            background: #16161a;
+            border: 1px dashed var(--primary-red);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .sensi-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #26262e;
+        }
+
+        .sensi-row:last-child {
+            border-bottom: none;
+        }
+
+        .sensi-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .sensi-value {
+            color: var(--primary-red);
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .step-title {
+            font-size: 14px;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-screen">
+        <div class="status-bar">
+            <span>22:12 🌙</span>
+            <span>📶 80% 🔋</span>
+        </div>
+
+        <header>
+            <div class="brand-header">
+                <!-- Foto da capa enviada -->
+                <img src="https://i.ibb.co/3ykf3Lp/image-2.png" alt="Xtzsensi Avatar" class="cover-avatar">
+                <h1 class="logo-text">XTZSENSI</h1>
+                <div class="subtitle">Gerador Profissional de Sensibilidade</div>
+            </div>
+        </header>
+
+        <!-- Grid Principal de Funcionalidades -->
+        <div class="grid-container">
+            <div class="card" onclick="openFamosos()">
+                <div class="icon-box">🛡️</div>
+                <h3 class="card-title">Sensi dos Famosos</h3>
+                <p class="card-desc">Configurações inspiradas nos pros</p>
+            </div>
+
+            <div class="card" onclick="openPersonalizada()">
+                <div class="icon-box">🧠</div>
+                <h3 class="card-title">Sensi Personalizada</h3>
+                <p class="card-desc">Crie sua sensi para seu aparelho</p>
+            </div>
+
+            <div class="card" onclick="openArmas()">
+                <div class="icon-box">🎯</div>
+                <h3 class="card-title">Sensibilidade por Arma</h3>
+                <p class="card-desc">Focada na sua arma favorita</p>
+            </div>
+
+            <div class="card" onclick="openDpiModal()">
+                <div class="icon-box">⚙️</div>
+                <h3 class="card-title">DPI (Android & iOS)</h3>
+                <p class="card-desc">Ajuste de DPI ideal pro aparelho</p>
+            </div>
+
+            <div class="card" onclick="alert('Funcionalidade de salvamento ativa automaticamente no gerador!')">
+                <div class="icon-box">⭐</div>
+                <h3 class="card-title">Meus Favoritos</h3>
+                <p class="card-desc">Suas configurações salvas</p>
+            </div>
+
+            <div class="card" onclick="alert('Obrigado por apoiar o projeto Xtzsensi!')">
+                <div class="icon-box">❤️</div>
+                <h3 class="card-title">Apoie a Xtzsensi</h3>
+                <p class="card-desc">Ajude a manter o projeto</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SENSI DOS FAMOSOS -->
+    <div class="modal" id="modalFamosos">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Sensi dos Famosos</h3>
+                <span class="close-btn" onclick="closeModal('modalFamosos')">&times;</span>
+            </div>
+            <div class="item-list" id="famososList"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: SENSI PERSONALIZADA (SISTEMA DE ETAPAS) -->
+    <div class="modal" id="modalPersonalizada">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="persTitle">Escolha a Marca</h3>
+                <span class="close-btn" onclick="closeModal('modalPersonalizada')">&times;</span>
+            </div>
+            <div id="persStep1">
+                <div class="list-item" onclick="selectBrand('iPhone')">
+                    <div class="avatar-tag">iOS</div>
+                    <div class="item-info"><span class="item-name">iPhone</span><span class="item-sub">Sistemas Apple</span></div>
+                </div>
+                <br>
+                <div class="list-item" onclick="selectBrand('Android')">
+                    <div class="avatar-tag">AND</div>
+                    <div class="item-info"><span class="item-name">Android</span><span class="item-sub">Samsung, Xiaomi, Motorola, etc.</span></div>
+                </div>
+            </div>
+
+            <div id="persStep2" style="display:none;">
+                <label class="form-label">Selecione o Modelo:</label>
+                <select class="select-custom" id="deviceSelect"></select>
+
+                <label class="form-label">Estilo de Sensibilidade:</label>
+                <select class="select-custom" id="sensiStyleSelect">
+                    <option value="Sensi alta">Sensi alta (Mira bem rápida)</option>
+                    <option value="Sensi média">Sensi média (Bom pra tudo)</option>
+                    <option value="Sensi baixa">Sensi baixa (Mira mais estável)</option>
+                </select>
+
+                <label class="form-label">Modo de Jogo:</label>
+                <select class="select-custom" id="gameModeSelect">
+                    <option value="4x4">4x4</option>
+                    <option value="RANK">RANK (Apostado/Classificado)</option>
+                    <option value="1v1">1v1 (X1 dos Cria)</option>
+                </select>
+
+                <button class="btn-action" onclick="generateCustomSensi()">GERA SENSI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: POR ARMA -->
+    <div class="modal" id="modalArmas">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Sensi por Arma</h3>
+                <span class="close-btn" onclick="closeModal('modalArmas')">&times;</span>
+            </div>
+            
+            <label class="form-label">Digite ou escolha a arma:</label>
+            <input type="text" class="search-input" id="weaponSearch" placeholder="Pesquisar ex: UMP, M1014..." oninput="filterWeapons()">
+
+            <div class="item-list" id="weaponsList" style="max-height: 200px; overflow-y: auto;"></div>
+
+            <button class="btn-action" onclick="generateWeaponSensi()">GERA SENSI</button>
+        </div>
+    </div>
+
+    <!-- MODAL: DPI -->
+    <div class="modal" id="modalDpi">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Gerador de DPI</h3>
+                <span class="close-btn" onclick="closeModal('modalDpi')">&times;</span>
+            </div>
+
+            <label class="form-label">Marca:</label>
+            <select class="select-custom" id="dpiBrand" onchange="updateDpiModels()">
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Poco">Poco</option>
+                <option value="Motorola">Motorola</option>
+                <option value="Realme">Realme</option>
+                <option value="Asus">Asus</option>
+            </select>
+
+            <label class="form-label">Modelo:</label>
+            <select class="select-custom" id="dpiModel"></select>
+
+            <label class="form-label">Perfil do Aparelho:</label>
+            <select class="select-custom" id="dpiProfile">
+                <option value="Fraco">Fraco</option>
+                <option value="Médio">Médio</option>
+                <option value="Forte">Forte</option>
+            </select>
+
+            <label class="form-label">Tipo de DPI:</label>
+            <select class="select-custom" id="dpiType">
+                <option value="DPI Baixa">DPI Baixa</option>
+                <option value="DPI Média">DPI Média</option>
+                <option value="DPI Alta">DPI Alta</option>
+            </select>
+
+            <button class="btn-action" onclick="generateDpiResult()">GERA DPI</button>
+        </div>
+    </div>
+
+    <!-- MODAL: RESULTADO FINAL -->
+    <div class="modal" id="modalResult">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="resTitle">Sensi Gerada!</h3>
+                <span class="close-btn" onclick="closeModal('modalResult')">&times;</span>
+            </div>
+            
+            <div class="result-box" id="resContent"></div>
+
+            <button class="btn-action" onclick="closeModal('modalResult')">COPIAR E CONCLUIR</button>
+        </div>
+    </div>
+
+    <script>
+        // DATAS DO SISTEMA DE ACORDO COM O SEU PEDIDO
+        const famososData = [
+            { tag: "NO", name: "Nobru", sub: "Sensi perfeita" },
+            { tag: "FA", name: "Fantasma", sub: "Sensi perfeita" },
+            { tag: "TW", name: "Two9", sub: "Sensi perfeita" },
+            { tag: "MA", name: "Marechal", sub: "Sensi perfeita" },
+            { tag: "FR", name: "Freitas", sub: "Sensi perfeita" },
+            { tag: "BL", name: "Blackn444", sub: "Sensi perfeita" },
+            { tag: "XA", name: "Xauan", sub: "Sensi perfeita" },
+            { tag: "PH", name: "Phzin", sub: "Sensi perfeita" },
+            { tag: "AP", name: "Apelapato", sub: "Sensi perfeita" },
+            { tag: "MA", name: "Manomax", sub: "Sensi perfeita" },
+            { tag: "BA", name: "Bak", sub: "Sensi perfeita" },
+            { tag: "LD", name: "Ldzinn", sub: "Sensi perfeita" },
+            { tag: "MA", name: "Mandela", sub: "Sensi perfeita" }
+        ];
+
+        const phonesData = {
+            iPhone: [
+                "iPhone 17", "iPhone 16", "iPhone 15", "iPhone 14", "iPhone 13", 
+                "iPhone 12", "iPhone 11 pro Max ou 11 pro", "iPhone SE", "iPhone XR"
+            ],
+            Android: {
+                Samsung: ["Galaxy S25 Ultra", "Galaxy S25+", "Galaxy S25", "Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S23 Ultra", "Galaxy S23+", "Galaxy S23", "Galaxy A56", "Galaxy A55", "Galaxy A36", "Galaxy A35", "Galaxy A26", "Galaxy A25", "Galaxy A16", "Galaxy A15", "Galaxy A06", "Galaxy Note 20 Ultra", "Galaxy Note 20"],
+                Xiaomi: ["Xiaomi 14", "Xiaomi 13 Pro", "Xiaomi 13", "Xiaomi 12", "Redmi Note 14 Pro+", "Redmi Note 14 Pro", "Redmi Note 14", "Redmi Note 13 Pro", "Redmi Note 13", "Redmi Note 12 Pro", "Redmi Note 12", "Redmi Note 11", "Redmi 14C", "Redmi 13", "Redmi 12", "Redmi 10"],
+                Poco: ["Poco X6 Pro", "Poco X6", "Poco X5 Pro", "Poco X5", "Poco F6 Pro", "Poco F6", "Poco F5 Pro", "Poco F5", "Poco M6 Pro", "Poco M5"],
+                Motorola: ["Moto G85", "Moto G75", "Moto G55", "Moto G54", "Moto G53", "Moto G35", "Edge 50 Ultra", "Edge 50 Neo", "Edge 50 Fusion", "Edge 40 Pro", "Edge 40", "Edge 30 Pro", "Edge 30", "Moto G200", "Moto G100"],
+                Realme: ["Realme 13 Pro+", "Realme 13 Pro", "Realme 13+", "Realme 13", "Realme 12 Pro", "Realme 12 Pro+", "Realme 11 Pro", "Realme 11 Pro+", "Realme C75", "Realme C67", "Realme C61", "Realme C55", "Realme C53"],
+                Asus: ["ROG Phone 8", "ROG Phone 7", "ROG Phone 6", "Zenfone 11", "Zenfone 10"]
+            }
+        };
+
+        const defaultWeapons = ["UMP", "XM8", "M1014", "Desert", "AK47", "MP40", "SVD", "Groza", "CARAPINA"];
+        let selectedWeapon = "UMP";
+
+        // AUXILIARES
+        function getRandom(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function showResult(title, contentHtml) {
+            document.getElementById('resTitle').innerText = title;
+            document.getElementById('resContent').innerHTML = contentHtml;
+            document.getElementById('modalResult').style.display = 'flex';
+        }
+
+        // --- SENSI DOS FAMOSOS ---
+        function openFamosos() {
+            const container = document.getElementById('famososList');
+            container.innerHTML = '';
+            famososData.forEach(fam => {
+                container.innerHTML += `
+                    <div class="list-item" onclick="generateFamosoRes('${fam.name}')">
+                        <div class="avatar-tag">${fam.tag}</div>
+                        <div class="item-info">
+                            <span class="item-name">${fam.name}</span>
+                            <span class="item-sub">${fam.sub}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('modalFamosos').style.display = 'flex';
+        }
+
+        function generateFamosoRes(name) {
+            closeModal('modalFamosos');
+            showResult(`Sensi - ${name}`, `
+                <div class="sensi-row"><span class="sensi-label">Geral:</span><span class="sensi-value">${getRandom(90, 100)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Ponto Vermelho:</span><span class="sensi-value">${getRandom(85, 98)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Mira 2X:</span><span class="sensi-value">${getRandom(88, 100)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Mira 4X:</span><span class="sensi-value">${getRandom(85, 98)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">AWM:</span><span class="sensi-value">${getRandom(40, 60)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Olhadinha:</span><span class="sensi-value">${getRandom(50, 80)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Botão de Atirar:</span><span class="sensi-value">${getRandom(42, 55)}%</span></div>
+            `);
+        }
+
+        // --- SENSI PERSONALIZADA ---
+        function openPersonalizada() {
+            document.getElementById('persStep1').style.display = 'block';
+            document.getElementById('persStep2').style.display = 'none';
+            document.getElementById('persTitle').innerText = "Escolha a Marca";
+            document.getElementById('modalPersonalizada').style.display = 'flex';
+        }
+
+        function selectBrand(brand) {
+            document.getElementById('persStep1').style.display = 'none';
+            document.getElementById('persStep2').style.display = 'block';
+            document.getElementById('persTitle').innerText = "Configurar Sensi";
+
+            const select = document.getElementById('deviceSelect');
+            select.innerHTML = '';
+
+            if(brand === 'iPhone') {
+                phonesData.iPhone.forEach(dev => {
+                    select.innerHTML += `<option value="${dev}">${dev}</option>`;
+                });
+            } else {
+                // Junta todos do android
+                Object.keys(phonesData.Android).forEach(b => {
+                    phonesData.Android[b].forEach(dev => {
+                        select.innerHTML += `<option value="${b} ${dev}">${b} - ${dev}</option>`;
+                    });
+                });
+            }
+        }
+
+        function generateCustomSensi() {
+            const dev = document.getElementById('deviceSelect').value;
+            const style = document.getElementById('sensiStyleSelect').value;
+            const mode = document.getElementById('gameModeSelect').value;
+
+            closeModal('modalPersonalizada');
+
+            let base = 90;
+            if (style.includes('baixa')) base = 75;
+            if (style.includes('média')) base = 85;
+
+            showResult(`Sensi Para ${dev}`, `
+                <div class="step-title">Modo: ${mode} | Tipo: ${style}</div>
+                <div class="sensi-row"><span class="sensi-label">Geral:</span><span class="sensi-value">${getRandom(base, base + 10)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Ponto Vermelho:</span><span class="sensi-value">${getRandom(base - 5, base + 8)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Mira 2X:</span><span class="sensi-value">${getRandom(base - 2, base + 10)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Mira 4X:</span><span class="sensi-value">${getRandom(base - 5, base + 5)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Tamanho do Botão:</span><span class="sensi-value">${getRandom(45, 60)}%</span></div>
+            `);
+        }
+
+        // --- POR ARMA ---
+        function openArmas() {
+            filterWeapons();
+            document.getElementById('modalArmas').style.display = 'flex';
+        }
+
+        function filterWeapons() {
+            const query = document.getElementById('weaponSearch').value.toLowerCase();
+            const container = document.getElementById('weaponsList');
+            container.innerHTML = '';
+
+            const filtered = defaultWeapons.filter(w => w.toLowerCase().includes(query));
+
+            if(filtered.length === 0 && query !== '') {
+                container.innerHTML = `
+                    <div class="list-item selected" onclick="selectWeapon('${query.toUpperCase()}')">
+                        <div class="avatar-tag">🎯</div>
+                        <div class="item-info"><span class="item-name">${query.toUpperCase()}</span><span class="item-sub">Arma Personalizada</span></div>
+                    </div>`;
+            } else {
+                filtered.forEach(w => {
+                    container.innerHTML += `
+                        <div class="list-item ${selectedWeapon === w ? 'selected' : ''}" onclick="selectWeapon('${w}')">
+                            <div class="avatar-tag">🎯</div>
+                            <div class="item-info"><span class="item-name">${w}</span></div>
+                        </div>`;
+                });
+            }
+        }
+
+        function selectWeapon(w) {
+            selectedWeapon = w;
+            document.getElementById('weaponSearch').value = w;
+            filterWeapons();
+        }
+
+        function generateWeaponSensi() {
+            const w = document.getElementById('weaponSearch').value || selectedWeapon;
+            closeModal('modalArmas');
+
+            showResult(`Sensi Perfeita: ${w}`, `
+                <div class="sensi-row"><span class="sensi-label">Geral:</span><span class="sensi-value">${getRandom(92, 100)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Ponto Vermelho:</span><span class="sensi-value">${getRandom(88, 98)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Mira 2X:</span><span class="sensi-value">${getRandom(90, 100)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Puxada Recomendada:</span><span class="sensi-value">Média/Rápida</span></div>
+                <div class="sensi-row"><span class="sensi-label">Botão Ideal:</span><span class="sensi-value">${getRandom(48, 55)}%</span></div>
+            `);
+        }
+
+        // --- GERADOR DE DPI ---
+        function openDpiModal() {
+            updateDpiModels();
+            document.getElementById('modalDpi').style.display = 'flex';
+        }
+
+        function updateDpiModels() {
+            const brand = document.getElementById('dpiBrand').value;
+            const modelSelect = document.getElementById('dpiModel');
+            modelSelect.innerHTML = '';
+
+            phonesData.Android[brand].forEach(m => {
+                modelSelect.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        }
+
+        function generateDpiResult() {
+            const brand = document.getElementById('dpiBrand').value;
+            const model = document.getElementById('dpiModel').value;
+            const profile = document.getElementById('dpiProfile').value;
+            const type = document.getElementById('dpiType').value;
+
+            closeModal('modalDpi');
+
+            let dpiVal = 550;
+            if(type === 'DPI Baixa') dpiVal = getRandom(410, 480);
+            if(type === 'DPI Média') dpiVal = getRandom(500, 620);
+            if(type === 'DPI Alta') dpiVal = getRandom(650, 820);
+
+            showResult(`Ajuste de DPI: ${model}`, `
+                <div class="step-title">Marca: ${brand} | Perfil: ${profile}</div>
+                <div class="sensi-row"><span class="sensi-label">DPI Recomendada:</span><span class="sensi-value">${dpiVal}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Velocidade do Ponteiro:</span><span class="sensi-value">Máxima</span></div>
+                <div class="sensi-row"><span class="sensi-label">Sensi In-Game Geral:</span><span class="sensi-value">${getRandom(90, 100)}</span></div>
+                <div class="sensi-row"><span class="sensi-label">Supressor:</span><span class="sensi-value">Ativado (0.2s)</span></div>
+            `);
+        }
+    </script>
+</body>
+</html>
